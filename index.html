@@ -87,9 +87,13 @@ const {error}=await sb.auth.signInWithPassword({
   password:p
 });
 
+
 if(error) {
+  console.error("LOGIN ERROR:", error);
+
   document.getElementById("loginError").textContent =
-    "Login gagal. Periksa username dan password atau hubungi admin.";
+    "Penyebab login gagal: " + error.message;
+
   return;
 }
 

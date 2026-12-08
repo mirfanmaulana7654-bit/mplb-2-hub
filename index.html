@@ -95,7 +95,49 @@ if(error) {
 
 await loadProfile();
 });
-                      
+ 
+async function loadProfile(){
+  const loginError = document.getElementById("loginError");
+
+  loginError.textContent = "Login berhasil. Sedang memuat profil...";
+
+  try {
+    const { data: userData, error: userError } =
+      await sb.auth.getUser();
+
+    if (userError || !userData.user) {
+      loginError.textContent =
+        "Sesi login tidak ditemukan. Silakan login kembali.";
+      return;
+    }
+
+    const { data, error } = await sb
+      .from("profiles")
+      .select("*")
+      .eq("id", userData.user.id)
+      .single();
+
+    if (error) {
+      loginError.textContent =
+        "Profil gagal dimuat: " + error.message;
+      return;
+    }
+
+    if (!data) {
+      loginError.textContent =
+        "Data profil akun tidak ditemukan.";
+      return;
+    }
+
+    sessionUser = data;
+    showApp();
+
+  } catch (err) {
+    loginError.textContent =
+      "Terjadi kesalahan: " + err.message;
+  }
+}
+                     
 document.getElementById("logoutBtn").onclick=async()=>{await sb.auth.signOut();sessionUser=null;showLogin()};
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
 async function go(page){if(page==="akun"&&!isAdmin()){toast("Akses khusus ketua/wakil.");return}currentPage=page;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const title=modules[page]?.title||({dashboard:"Dashboard",laporan:"Laporan Administrasi",akun:"Kelola Akun"})[page];document.getElementById("crumb").textContent=title;await renderPage()}

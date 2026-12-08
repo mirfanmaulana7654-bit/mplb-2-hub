@@ -49,8 +49,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Isi URL dan anon key dari Supabase Project Settings > API. Jangan pernah memasukkan service_role key di sini. */
-const SUPABASE_URL = "GANTI_DENGAN_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "GANTI_DENGAN_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://cybaflxryfmfaaikdtxb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_itIMWsSHVbbzWg-NGRlRg_e9p9IOsd";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("GANTI_") && !SUPABASE_ANON_KEY.includes("GANTI_");
 let sb=null, sessionUser=null, currentPage="dashboard", allRecords=[];
 const modules={

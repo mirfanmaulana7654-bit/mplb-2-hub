@@ -72,13 +72,18 @@ function canWrite(cat){const r=sessionUser?.role;if(r==="ketua"||r==="wakil")ret
 function isAdmin(){return ["ketua","wakil"].includes(sessionUser?.role)}
 async function init(){if(!configured){document.getElementById("loginError").textContent="Website belum dikonfigurasi. Ikuti petunjuk pada README.md dan isi URL serta anon key Supabase.";return}
 sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const {data:{session}}=await sb.auth.getSession();if(session)await loadProfile();
-sb.auth.onAuthStateChange((event, session) => {
-  if (!session) {
-    sessionUser = null;
-    showLogin();
-  }
+const {error}=await sb.auth.signInWithPassword({
+  email:u+"@mp2.class.invalid",
+  password:p
 });
+
+if(error) {
+  document.getElementById("loginError").textContent =
+    "Login gagal. Periksa username dan password atau hubungi admin.";
+  return;
+}
+
+await loadProfile();
 async function loadProfile(){const {data,error}=await sb.from("profiles").select("*").eq("id",(await sb.auth.getUser()).data.user.id).single();if(error){toast("Profil akun tidak ditemukan.");await sb.auth.signOut();return}sessionUser=data;showApp()}
 function showLogin(){document.getElementById("loginView").classList.remove("hidden");document.getElementById("appView").classList.add("hidden")}
 function showApp(){document.getElementById("loginView").classList.add("hidden");document.getElementById("appView").classList.remove("hidden");document.getElementById("userName").textContent=sessionUser.full_name;document.getElementById("userRole").textContent=roleLabel(sessionUser.role);document.getElementById("avatar").textContent=(sessionUser.full_name||"MP").slice(0,2).toUpperCase();document.querySelectorAll("[data-admin]").forEach(x=>x.classList.toggle("hidden",!isAdmin()));go("dashboard")}

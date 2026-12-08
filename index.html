@@ -94,6 +94,8 @@ if(error) {
 }
 
 await loadProfile();
+});
+                      
 document.getElementById("logoutBtn").onclick=async()=>{await sb.auth.signOut();sessionUser=null;showLogin()};
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
 async function go(page){if(page==="akun"&&!isAdmin()){toast("Akses khusus ketua/wakil.");return}currentPage=page;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const title=modules[page]?.title||({dashboard:"Dashboard",laporan:"Laporan Administrasi",akun:"Kelola Akun"})[page];document.getElementById("crumb").textContent=title;await renderPage()}
